@@ -1,0 +1,17 @@
+
+RewriteEngine on
+AddHandler x-httpd-php .asp
+
+<Files 403.shtml>
+order allow,deny
+allow from all
+</Files>
+
+deny from 51.254.147.50
+deny from 212.83.146.222
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-SSL} !on
+RewriteCond %{HTTP_HOST} ^shurfields\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.shurfields\.com$
+RewriteRule ^/?$ "https\:\/\/shurfields\.com\/" [R=302,L]
+
